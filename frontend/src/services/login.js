@@ -2,11 +2,13 @@ import api from './api'
 
 const login = async data => {
     try {
-        const response = await api.post('/auth/login', data)
+        const token = await api.post('/auth/login', data)
 
-        localStorage.setItem('access_token', response.data.access_token)
+        localStorage.setItem('access_token', token.data.access_token)
 
-        return response.data
+        const user = await api.get('/users/me')
+
+        return user.data
     }
     catch (error) {
         if (error.response) {

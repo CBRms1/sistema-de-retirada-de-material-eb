@@ -7,7 +7,12 @@ const register = async data => {
         return response.data
     } catch (error) {
         if (error.response) {
-            const message = error.response.data?.detail
+            const detail = error.response.data?.detail
+
+            const message = Array.isArray(detail)
+                ? detail.map(item => `${item.loc.at(-1)}: ${item.msg}`).join(' | ')
+                : detail || 'Erro ao cadastrar'
+
             throw new Error(message, { cause: error })
         }
 

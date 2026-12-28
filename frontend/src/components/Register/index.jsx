@@ -5,6 +5,7 @@ function Register() {
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
     const [retypePassword, setRetypePassword] = useState('')
+    const [message, setMessage] = useState('')
 
     const handleUsername = event => {
         return setUsername(event.target.value)
@@ -21,49 +22,70 @@ function Register() {
     const handleSubmit = event => {
         event.preventDefault()
 
-        const request = register({
-            username,
-            password,
-            retype_password: retypePassword
-        })
+        if (username.length < 3) {
+            return setMessage("campo nome de usuário deve conter no mínimo 3 caracteres")
+        } else if (password.length < 5) {
+            return setMessage("campo senha deve conter no mínimo 5 caracteres")
+        } else if (password != retypePassword) {
+            return setMessage("as senhas devem ser equivalentes")
+        } else {
+            const user = register({
+                username,
+                password,
+                retype_password: retypePassword
+            })
 
-        return console.log(request)
+            if (!user.username) {
+                setMessage(`usuário com o nome ${username} já existe`)
+            } else {
+                setMessage(`usuário ${username} criado com sucesso`)
+            }
+        }
+
+        setTimeout(() => {
+            setMessage('')
+        }, 5000)
     }
 
     return (
         <div>
+            <div>
+                <h2>CADASTRO</h2>
+            </div>
+
             <form onSubmit={handleSubmit}>
                 <div>
-                    <label>username: </label>
+                    <label>nome de usuário: </label>
                     <input
                         type="text"
-                        placeholder="type a unique username"
+                        placeholder="nome de usuário"
                         value={username}
                         onChange={handleUsername}
                     />
                 </div>
                 <div>
-                    <label>password: </label>
+                    <label>senha: </label>
                     <input
                         type="password"
-                        placeholder="type a strong password"
+                        placeholder="senha forte"
                         value={password}
                         onChange={handlePassword}
                     />
                 </div>
                 <div>
-                    <label>confirm password: </label>
+                    <label>confirme a senha: </label>
                     <input
                         type="password"
-                        placeholder="retype your password"
+                        placeholder="repita a senha"
                         value={retypePassword}
                         onChange={handleRetypePassword}
                     />
                 </div>
                 <div>
-                    <button type="submit">register</button>
+                    <button type="submit">cadastrar</button>
                 </div>
             </form>
+            <p>{message}</p>
         </div>
     )
 }

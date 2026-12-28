@@ -1,7 +1,7 @@
 import { useState } from "react"
 import login from "../../services/login"
 
-function Login() {
+function Login({ onLogin }) {
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
 
@@ -13,34 +13,35 @@ function Login() {
         return setPassword(event.target.value)
     }
 
-    const handleSubmit = event => {
+    const handleSubmit = async event => {
         event.preventDefault()
 
-        const request = login({
-            username,
-            password
-        })
+        const user = await login({ username, password })
 
-        return console.log(request)
+        return onLogin(user)
     }
 
     return (
         <div>
+            <div>
+                <h2>LOGIN</h2>
+            </div>
+
             <form onSubmit={handleSubmit}>
                 <div>
-                    <label>username: </label>
+                    <label>nome de usuário: </label>
                     <input
                         type="text"
-                        placeholder="type your username"
+                        placeholder="nome de usuário"
                         value={username}
                         onChange={handleUsername}
                     />
                 </div>
                 <div>
-                    <label>password: </label>
+                    <label>senha: </label>
                     <input
                         type="password"
-                        placeholder="type your password"
+                        placeholder="senha forte"
                         value={password}
                         onChange={handlePassword}
                     />
