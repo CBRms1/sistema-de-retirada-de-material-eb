@@ -19,6 +19,7 @@ class UserCreate(BaseModel):
 class UserResponse(BaseModel):
     id: int
     username: str
+    admin: bool
     
     model_config = ConfigDict(
         str_strip_whitespace=True,
