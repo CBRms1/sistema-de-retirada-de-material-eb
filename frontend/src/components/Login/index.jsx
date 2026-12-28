@@ -4,7 +4,6 @@ import login from "../../services/login"
 function Login({ onLogin }) {
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
-    const [message, setMessage] = useState('')
 
     const handleUsername = event => {
         return setUsername(event.target.value)
@@ -19,15 +18,7 @@ function Login({ onLogin }) {
 
         const user = await login({ username, password })
 
-        if (!user.username) {
-            setMessage('credenciais inválidas')
-        }
-
-        setTimeout(() => {
-            setMessage('')
-        }, 5000)
-
-        return onLogin(user)
+        onLogin(user)
     }
 
     return (
@@ -61,7 +52,6 @@ function Login({ onLogin }) {
                     <button type="submit">login</button>
                 </div>
             </form>
-            <p>{message}</p>
         </div>
     )
 }
