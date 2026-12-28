@@ -9,7 +9,7 @@ from app.core.security import hash_password, verify_password, create_access_toke
 auth_router = APIRouter(prefix="/auth", tags=["AUTH"])
 
 @auth_router.post("/register", status_code=201, response_model=UserResponse)
-async def Register(db: DBSession, data: UserCreate):
+def Register(db: DBSession, data: UserCreate):
     exists = db.query(User).filter(User.username==data.username).first()
     
     if exists:
@@ -29,7 +29,7 @@ async def Register(db: DBSession, data: UserCreate):
     return user
 
 @auth_router.post("/login", status_code=200, response_model=Token)
-async def Login(db: DBSession, data: Login):
+def Login(db: DBSession, data: Login):
     user = db.query(User).filter(User.username==data.username).first()
     
     if not user or not verify_password(data.password.get_secret_value(), user.hashed_password):
