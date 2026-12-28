@@ -4,6 +4,7 @@ import login from "../../services/login"
 function Login({ onLogin }) {
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
+    const [message, setMessage] = useState('')
 
     const handleUsername = event => {
         return setUsername(event.target.value)
@@ -17,6 +18,14 @@ function Login({ onLogin }) {
         event.preventDefault()
 
         const user = await login({ username, password })
+
+        if (!user.username) {
+            setMessage('credenciais inválidas')
+        }
+
+        setTimeout(() => {
+            setMessage('')
+        }, 5000)
 
         return onLogin(user)
     }
@@ -35,6 +44,7 @@ function Login({ onLogin }) {
                         placeholder="nome de usuário"
                         value={username}
                         onChange={handleUsername}
+                        required
                     />
                 </div>
                 <div>
@@ -44,12 +54,14 @@ function Login({ onLogin }) {
                         placeholder="senha forte"
                         value={password}
                         onChange={handlePassword}
+                        required
                     />
                 </div>
                 <div>
                     <button type="submit">login</button>
                 </div>
             </form>
+            <p>{message}</p>
         </div>
     )
 }

@@ -61,6 +61,7 @@ function Register() {
                         placeholder="nome de usuário"
                         value={username}
                         onChange={handleUsername}
+                        required
                     />
                 </div>
                 <div>
@@ -70,6 +71,7 @@ function Register() {
                         placeholder="senha forte"
                         value={password}
                         onChange={handlePassword}
+                        required
                     />
                 </div>
                 <div>
@@ -79,6 +81,7 @@ function Register() {
                         placeholder="repita a senha"
                         value={retypePassword}
                         onChange={handleRetypePassword}
+                        required
                     />
                 </div>
                 <div>
