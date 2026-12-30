@@ -17,10 +17,10 @@ const register = async data => {
         }
 
         if (error.request) {
-            throw new Error('Cannot connect to the server. Please try again.', { cause: error })
+            throw new Error('Não foi possível se conectar ao servidor. Tente novamente mais tarde.', { cause: error })
         }
 
-        throw new Error('An unexpected error occurred.', { cause: error })
+        throw new Error('Erro inesperado.', { cause: error })
     }
 }
 
